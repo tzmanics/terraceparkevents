@@ -4,7 +4,7 @@
 
 Please do not open a public issue for a security problem. Email the maintainers instead:
 
-TODO: add a contact email address here before making the repository public.
+tzmanics@gmail.com
 
 Tell us what you found and how to see it. We will reply as soon as we can.
 
