@@ -1,0 +1,23 @@
+{
+  "name": "terraceparkevents",
+  "version": "1.0.0",
+  "description": "One page that lists community events for Terrace Park, Ohio. Organizers add and edit events from the same page.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tzmanics/terraceparkevents.git"
+  },
+  "homepage": "https://terraceparkevents.com",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "netlify dev",
+    "test": "node --test test/*.test.mjs",
+    "seed": "node scripts/seed.mjs",
+    "export": "node scripts/export.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}

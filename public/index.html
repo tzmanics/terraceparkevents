@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terrace Park Community Events, Terrace Park, Ohio</title>
+<meta name="description" content="Upcoming community events in Terrace Park, Ohio: times, places, tickets, and contacts.">
+<link rel="canonical" href="https://terraceparkevents.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Terrace Park Community Events">
+<meta property="og:description" content="Upcoming community events in Terrace Park, Ohio: times, places, tickets, and contacts.">
+<meta property="og:url" content="https://terraceparkevents.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Raleway:wght@400;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#events">Skip to events</a>
+<div class="wrap">
+  <header>
+    <h1>Terrace Park Community Events</h1>
+    <button type="button" class="primary add" id="add-btn">Add event</button>
+  </header>
+
+  <main>
+    <section class="filters" aria-label="Filter events">
+      <div class="chips" id="chips">
+        <button type="button" data-view="all" aria-pressed="true">All upcoming</button>
+        <button type="button" data-view="week" aria-pressed="false">This week</button>
+        <button type="button" data-view="weekend" aria-pressed="false">This weekend</button>
+        <button type="button" data-view="month" aria-pressed="false">This month</button>
+      </div>
+      <div class="range">
+        <div class="field"><label for="from">From</label><input type="date" id="from" aria-describedby="range-error"></div>
+        <div class="field"><label for="to">To</label><input type="date" id="to" aria-describedby="range-error"></div>
+        <button type="button" id="clear">Clear filters</button>
+      </div>
+      <p class="err" id="range-error" role="alert" hidden>The To date is before the From date.</p>
+    </section>
+
+    <p class="count" id="count" aria-live="polite"></p>
+    <p id="status" role="status">Loading events.</p>
+    <noscript><p>JavaScript is needed to see events on this page. Please turn it on in your browser.</p></noscript>
+    <div id="events" tabindex="-1"></div>
+  </main>
+</div>
+
+<p class="vh" id="live" role="status" aria-live="polite"></p>
+
+<dialog id="pw-dialog" aria-labelledby="pw-title">
+  <form id="pw-form" method="dialog">
+    <div class="dh"><h2 id="pw-title">Organizer password</h2></div>
+    <div class="db">
+      <div class="field">
+        <label for="pw-input">Password</label>
+        <span class="hint" id="pw-hint">Only needed to add or edit events</span>
+        <input type="password" id="pw-input" aria-describedby="pw-hint pw-error" autocomplete="current-password">
+      </div>
+      <p class="err" id="pw-error" role="alert"></p>
+    </div>
+    <div class="df">
+      <button type="button" id="pw-cancel">Cancel</button>
+      <button type="submit" class="primary">Unlock</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="ev-dialog" aria-labelledby="ev-title">
+  <form id="ev-form" novalidate>
+    <div class="dh"><h2 id="ev-title">Add event</h2></div>
+    <div class="db">
+      <p class="notice">Everything you enter here, including contact details, is shown publicly.</p>
+      <div class="notice summary" id="summary" tabindex="-1" hidden>
+        <strong>Please fix these before saving:</strong>
+        <ul id="summary-list"></ul>
+      </div>
+      <p class="err" id="form-error" role="alert" hidden></p>
+
+      <div class="field" data-name="title">
+        <label for="f-title">Event title (required)</label>
+        <input id="f-title" name="title" maxlength="100" autocomplete="off">
+      </div>
+      <div class="field" data-name="date">
+        <label for="f-date">Date (required)</label>
+        <input id="f-date" name="date" type="date">
+      </div>
+      <div class="pair">
+        <div class="field" data-name="startTime">
+          <label for="f-startTime">Start time (required)</label>
+          <input id="f-startTime" name="startTime" type="time">
+        </div>
+        <div class="field" data-name="endTime">
+          <label for="f-endTime">End time</label>
+          <input id="f-endTime" name="endTime" type="time">
+          <div class="check"><input type="checkbox" id="f-noEnd"><label for="f-noEnd">No end time</label></div>
+        </div>
+      </div>
+      <div class="field" data-name="placeName">
+        <label for="f-placeName">Place name (required)</label>
+        <span class="hint" id="h-placeName">Example: Community House</span>
+        <input id="f-placeName" name="placeName" maxlength="100" autocomplete="off">
+      </div>
+      <div class="field" data-name="address">
+        <label for="f-address">Street address (optional)</label>
+        <input id="f-address" name="address" maxlength="150" autocomplete="off">
+      </div>
+      <div class="field" data-name="description">
+        <label for="f-description">Description (required)</label>
+        <span class="hint" id="h-description">Plain text. Blank lines start a new paragraph.</span>
+        <textarea id="f-description" name="description" maxlength="1500"></textarea>
+      </div>
+      <div class="field" data-name="ticketUrl">
+        <label for="f-ticketUrl">Ticket or registration link (optional)</label>
+        <span class="hint" id="h-ticketUrl">A full web address, starting with https://</span>
+        <input id="f-ticketUrl" name="ticketUrl" type="url" inputmode="url" autocomplete="off">
+      </div>
+      <div class="field" data-name="contactName">
+        <label for="f-contactName">Contact name (optional)</label>
+        <input id="f-contactName" name="contactName" maxlength="80" autocomplete="off">
+      </div>
+      <div class="pair">
+        <div class="field" data-name="contactEmail">
+          <label for="f-contactEmail">Contact email (optional)</label>
+          <input id="f-contactEmail" name="contactEmail" type="email" inputmode="email" autocomplete="off">
+        </div>
+        <div class="field" data-name="contactPhone">
+          <label for="f-contactPhone">Contact phone (optional)</label>
+          <input id="f-contactPhone" name="contactPhone" type="tel" inputmode="tel" maxlength="30" autocomplete="off">
+        </div>
+      </div>
+      <div class="check"><input type="checkbox" id="f-changed" name="changed"><label for="f-changed">Details changed from the original (new date, new location, weather change, etc.)</label></div>
+      <div class="check"><input type="checkbox" id="f-cancelled" name="cancelled"><label for="f-cancelled">This event is cancelled.</label></div>
+    </div>
+
+    <div class="df" id="buttons">
+      <button type="button" class="danger left" id="delete-btn" hidden>Delete event</button>
+      <button type="button" id="ev-cancel">Cancel</button>
+      <button type="submit" class="primary" id="save-btn">Save event</button>
+    </div>
+    <div class="df" id="confirm" hidden>
+      <div class="confirm">
+        <p>Delete this event? This cannot be undone.</p>
+        <button type="button" class="danger" id="confirm-yes">Yes, delete event</button>
+        <button type="button" id="confirm-keep">Keep event</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
